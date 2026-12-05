@@ -1,0 +1,32 @@
+# ── AttendX AI ─────────────────────────────────────────────────────
+# dependencies
+node_modules/
+frontend/node_modules/
+
+# builds
+.next/
+out/
+build/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# python backend + ml package
+backend/.venv/
+__pycache__/
+*.py[cod]
+
+# secrets (keep the examples)
+.env
+.env.local
+.env.*.local
+backend/.env
+!.env.example
+!backend/.env.example
+
+# databases — never commit; tables + bootstrap recreate on first run
+*.db
+*.db-journal
+
+# logs & misc
+*.log
+.DS_Store

@@ -1,0 +1,90 @@
+### AttendX AI — API walkthrough (VS Code "REST Client" / JetBrains HTTP client)
+### Adjust @baseUrl if your backend runs elsewhere.
+
+@baseUrl = http://127.0.0.1:8000
+
+### 0. Health probe (no auth)
+GET {{baseUrl}}/api/v1/system/health
+
+###
+# @name loginAdmin
+### 1. Admin login — stores the httpOnly session cookie
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin@123",
+  "portal": "ADMIN"
+}
+
+### 2. Who am I
+GET {{baseUrl}}/api/v1/auth/me
+
+### 3. Dashboard KPIs
+GET {{baseUrl}}/api/v1/analytics/dashboard
+
+### 4. Students (paged search, department filter)
+GET {{baseUrl}}/api/v1/students?page=1&pageSize=10&distinct=false
+
+### 5. Deep-learning attendance-risk scores (staff)
+GET {{baseUrl}}/api/v1/ml/risk-scores
+
+### 6. Retrain the risk model (ADMIN only)
+POST {{baseUrl}}/api/v1/ml/risk/retrain
+
+### 7. AI Assistant — NLP + RAG + LLM chat
+POST {{baseUrl}}/api/v1/assistant/chat
+Content-Type: application/json
+
+{
+  "message": "Which department has the lowest attendance today?",
+  "history": []
+}
+
+### 8. Assistant capabilities
+GET {{baseUrl}}/api/v1/assistant/capabilities
+
+### 9. Today's attendance
+GET {{baseUrl}}/api/v1/attendance/today
+
+### 10. Manual attendance mark (non-biometric fallback)
+POST {{baseUrl}}/api/v1/attendance
+Content-Type: application/json
+
+{
+  "studentId": "STU-DEMO",
+  "status": "PRESENT",
+  "reason": "registered late, verified manually"
+}
+
+### 11. Recognition events (last page)
+GET {{baseUrl}}/api/v1/recognition/events?page=1&pageSize=10
+
+### 12. Create a session
+POST {{baseUrl}}/api/v1/sessions
+Content-Type: application/json
+
+{
+  "name": "CSE-202 AI lecture",
+  "courseCode": "CSE-202",
+  "cameraId": null
+}
+
+### 13. Cameras (RTSP credentials always masked)
+GET {{baseUrl}}/api/v1/cameras
+
+### 14. Settings (recognition threshold, liveness, cutoff)
+GET {{baseUrl}}/api/v1/settings
+
+### 15. Audit trail
+GET {{baseUrl}}/api/v1/audit-logs?page=1&pageSize=20
+
+### 16. CSV report (streams up to 10,000 rows)
+GET {{baseUrl}}/api/v1/reports/csv
+
+### 17. Demo data seeder (only when demoMode=true)
+POST {{baseUrl}}/api/v1/demo/seed
+
+### 18. Logout
+POST {{baseUrl}}/api/v1/auth/logout

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AttendX AI icon">
+  <!--
+    AttendX AI icon mark
+    Midnight navy tile + abstract graduation cap (mortarboard) with a
+    checkmark. Two-stop blue accent only. Safe area ~12% on all sides;
+    geometry stays crisp at 16px favicon size.
+  -->
+  <defs>
+    <linearGradient id="ax-cap" x1="122" y1="118" x2="390" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+    <linearGradient id="ax-rim" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#60A5FA" stop-opacity="0.32"/>
+      <stop offset="0.55" stop-color="#60A5FA" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#60A5FA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- midnight navy tile -->
+  <rect width="512" height="512" rx="116" fill="#0B1B33"/>
+  <!-- faint light-edge rim for depth (restrained) -->
+  <rect x="7" y="7" width="498" height="498" rx="109" fill="none" stroke="url(#ax-rim)" stroke-width="5"/>
+
+  <!-- mortarboard: diamond board -->
+  <path d="M256 118 L390 204 L256 290 L122 204 Z" fill="url(#ax-cap)"/>
+  <!-- board thickness (lower edge band) -->
+  <path d="M122 204 L256 290 L390 204 L390 221 L256 307 L122 221 Z" fill="#1D4ED8" opacity="0.62"/>
+  <!-- cap button -->
+  <circle cx="256" cy="204" r="13" fill="#EAF1FB"/>
+
+  <!-- checkmark -->
+  <path d="M206 352 L246 393 L320 303" fill="none" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

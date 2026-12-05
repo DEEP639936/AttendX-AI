@@ -1,0 +1,297 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ────────────────────────────────────────────────────────────────
+   ATTENDX — “Obsidian & Champagne” design system
+
+   A restrained, luxury enterprise identity:
+   • Light   — warm ivory paper (#F5F3ED), obsidian ink, champagne-gold
+               rings and accents. Primary actions are obsidian ink
+               (crisp, Apple-like) rather than saturated colour.
+   • Dark    — obsidian (#101114) canvas, midnight-charcoal (#16181D)
+               surfaces, champagne gold (#C5A46D) as the primary.
+   • Emerald / amber / rose remain reserved for attendance semantics.
+
+   Type: Space Grotesk (display — headlines, numerals, brand)
+         Inter (UI & body), Geist Mono (data & code).
+   ──────────────────────────────────────────────────────────────── */
+:root {
+  --radius: 0.5rem;
+  --background: #f5f3ed;
+  --foreground: #15161a;
+  --card: #fdfcf9;
+  --card-foreground: #15161a;
+  --popover: #fdfcf9;
+  --popover-foreground: #15161a;
+  --primary: #16171c;
+  --primary-foreground: #f5f3ed;
+  --secondary: #ece9e1;
+  --secondary-foreground: #15161a;
+  --muted: #ece9e1;
+  --muted-foreground: #6e7076;
+  --accent: #eee9df;
+  --accent-foreground: #15161a;
+  --destructive: #b3383b;
+  --border: #e2ddd2;
+  --input: #d9d4c7;
+  --ring: #b08d57;
+  --chart-1: #b08d57;
+  --chart-2: #4b4e57;
+  --chart-3: #9ba0ab;
+  --chart-4: #3e9b78;
+  --chart-5: #c77e3e;
+  --sidebar: #0c0d10;
+  --sidebar-foreground: #edebe4;
+  --sidebar-primary: #c5a46d;
+  --sidebar-primary-foreground: #14151a;
+  --sidebar-accent: #17191e;
+  --sidebar-accent-foreground: #edebe4;
+  --sidebar-border: #1f2127;
+  --sidebar-ring: #c5a46d;
+}
+
+.dark {
+  --background: #101114;
+  --foreground: #edebe4;
+  --card: #16181d;
+  --card-foreground: #edebe4;
+  --popover: #1b1e24;
+  --popover-foreground: #edebe4;
+  --primary: #c5a46d;
+  --primary-foreground: #14151a;
+  --secondary: #1e2127;
+  --secondary-foreground: #edebe4;
+  --muted: #1b1d23;
+  --muted-foreground: #8d9097;
+  --accent: #23252c;
+  --accent-foreground: #edebe4;
+  --destructive: #e15d6b;
+  --border: #23262d;
+  --input: #2a2d34;
+  --ring: #c5a46d;
+  --chart-1: #d4b27c;
+  --chart-2: #8d9097;
+  --chart-3: #4f525a;
+  --chart-4: #34d399;
+  --chart-5: #e2a45f;
+  --sidebar: #0c0d10;
+  --sidebar-foreground: #edebe4;
+  --sidebar-primary: #c5a46d;
+  --sidebar-primary-foreground: #14151a;
+  --sidebar-accent: #17191e;
+  --sidebar-accent-foreground: #edebe4;
+  --sidebar-border: #1f2127;
+  --sidebar-ring: #c5a46d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Refined, slightly tighter letterforms for UI text. */
+  body {
+    letter-spacing: -0.006em;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Display type — headlines, brand, hero numerals. */
+  h1, h2, h3 {
+    font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Smooth in-page anchor scrolling (landing page nav) — skipped for
+     users who prefer reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* ── Premium scrollbar (WebKit + Firefox), graphite scheme ── */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(119, 123, 132, 0.45) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(119, 123, 132, 0.4);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(119, 123, 132, 0.62);
+    background-clip: padding-box;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(141, 144, 151, 0.32);
+    background-clip: padding-box;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(141, 144, 151, 0.5);
+    background-clip: padding-box;
+  }
+
+  /* ── Selection: champagne gold tint ─────────────────────────── */
+  ::selection {
+    background: rgba(197, 164, 109, 0.32);
+  }
+  .dark ::selection {
+    background: rgba(197, 164, 109, 0.28);
+  }
+}
+
+@layer utilities {
+  /* ── Champagne gold gradient text (brand accents) ───────────── */
+  .text-gold-gradient {
+    background: linear-gradient(100deg, #e7ce9a 0%, #c5a46d 45%, #a9885a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ── Fine film-grain texture (hero / brand panels) ──────────── */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+  }
+
+  /* ── Hairline gold top edge on elevated panels ──────────────── */
+  .gold-hairline {
+    position: relative;
+  }
+  .gold-hairline::before {
+    content: "";
+    position: absolute;
+    inset-x: 12%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(197, 164, 109, 0.55), transparent);
+    pointer-events: none;
+  }
+
+  /* ── Engineering grid texture (dark panels) ─────────────────── */
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(rgba(197, 164, 109, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(197, 164, 109, 0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .bg-grid-light {
+    background-image:
+      linear-gradient(rgba(21, 22, 26, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(21, 22, 26, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* ── Glass surface (nav bars, floating panels) ──────────────── */
+  .glass-dark {
+    background: rgba(12, 13, 16, 0.72);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  }
+  .glass-light {
+    background: rgba(245, 243, 237, 0.78);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  }
+
+  /* ── 3D scene helpers ───────────────────────────────────────── */
+  .scene-3d {
+    perspective: 1600px;
+    perspective-origin: 50% 30%;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* ── Premium elevation shadows ──────────────────────────────── */
+  .shadow-ink {
+    box-shadow:
+      0 1px 2px rgba(16, 17, 20, 0.06),
+      0 8px 24px -8px rgba(16, 17, 20, 0.14);
+  }
+  .dark .shadow-ink {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  }
+  .shadow-ink-lg {
+    box-shadow:
+      0 2px 4px rgba(16, 17, 20, 0.07),
+      0 24px 56px -16px rgba(16, 17, 20, 0.22);
+  }
+  .dark .shadow-ink-lg {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.55),
+      0 28px 64px -16px rgba(0, 0, 0, 0.7);
+  }
+
+  /* ── Champagne glow (ambient light behind hero / CTA panels) ── */
+  .glow-gold {
+    background: radial-gradient(
+      ellipse 62% 55% at 50% 42%,
+      rgba(197, 164, 109, 0.16),
+      transparent 68%
+    );
+  }
+}

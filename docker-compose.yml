@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════════════════════════
+# AttendX AI — full stack: MySQL 8 + Python backend + Next.js frontend
+#
+#   docker compose up --build
+#     frontend → http://localhost:3000
+#     backend  → http://localhost:8000/api/docs
+#
+# The backend bootstraps the institution + demo accounts on first
+# request (admin / Admin@123 · teacher / Teacher@123 · student / Student@123).
+# ═══════════════════════════════════════════════════════════════
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: attendx-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: attendx-root
+      MYSQL_DATABASE: attendx
+      MYSQL_USER: attendx
+      MYSQL_PASSWORD: attendx
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - attendx-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pattendx-root"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  backend:
+    # context = repository root so the sibling ml/ package is included
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: attendx-backend
+    environment:
+      DATABASE_URL: mysql+pymysql://attendx:attendx@mysql:3306/attendx?charset=utf8mb4
+      JWT_SECRET: ${JWT_SECRET:-change-me-openssl-rand-base64-48}
+      LLM_PROVIDER: ai-gateway
+      AI_GATEWAY_URL: http://frontend:3000/api/ai/chat
+      DEMO_MODE: "true"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        # NOTE: the /api/v1 proxy target is baked into the standalone
+        # build, so it is supplied as a build argument (see Dockerfile).
+        BACKEND_URL: http://backend:8000
+    container_name: attendx-frontend
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  attendx-mysql:
